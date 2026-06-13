@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                echo 'Cloning project'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'chmod +x hello.sh'
+                sh './hello.sh'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Pipeline executed successfully'
+            }
+        }
+
+    }
+
+    post {
+        always {
+            echo 'Pipeline Completed'
+        }
+    }
+}
