@@ -8,7 +8,7 @@ pipeline {
                 echo 'Cloning project'
             }
         }
-
+ 
         stage('Build') {
             steps {
                 sh 'chmod +x hello.sh'
